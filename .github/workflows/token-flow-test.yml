@@ -1,0 +1,30 @@
+# Drop this file at .github/workflows/token-flow-test.yml in a personal
+# throwaway repo (e.g. nrsmac/auth-flow-test). Used by the
+# rundeck/jobs/dispatch-personal-test.yml smoke test to verify the full
+# Auth0 → GitHub App → Rundeck → GitHub Actions attribution chain.
+name: token-flow-test
+on:
+  workflow_dispatch:
+    inputs:
+      triggered_by_email:
+        required: false
+      triggered_by_auth0_sub:
+        required: false
+      sentinel:
+        description: "Plumbing sentinel; any string"
+        required: false
+        default: "hello"
+
+run-name: "test by ${{ inputs.triggered_by_email || github.actor }}"
+
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show what arrived
+        run: |
+          echo "github.actor:            ${{ github.actor }}"
+          echo "github.triggering_actor: ${{ github.triggering_actor }}"
+          echo "triggered_by_email:      ${{ inputs.triggered_by_email }}"
+          echo "triggered_by_auth0_sub:  ${{ inputs.triggered_by_auth0_sub }}"
+          echo "sentinel:                ${{ inputs.sentinel }}"
